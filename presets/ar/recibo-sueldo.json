@@ -1,0 +1,94 @@
+{
+  "id": "ar.recibo-sueldo",
+  "version": 1,
+  "name": "Argentina Payslip (Recibo de sueldo)",
+  "emoji": "🇦🇷",
+  "description": "Argentine payslips (recibo de sueldo, recibo de haberes, liquidación de sueldo, Ley 20.744 art. 140). Hides the CUIT of the employer and the CUIL of the employee (20-12345678-9), the DNI after its label, CBU, CVU and alias, the bank account after Cuenta, Cta. or Caja de ahorro, the legajo, the employee name (APELLIDO, NOMBRE, and after Apellido y Nombre, also on the line under it), the employer (after Empresa or Razón social, and names ending in S.A., S.R.L., S.A.S.), the address after Domicilio, Dirección or Localidad, the fecha de ingreso and the antigüedad (3 años, 5 meses, 12 días - 06/10/2020), also when the labels are a row of column headers with the values on the line under them. Keeps every amount, the concept codes and descriptions (Sueldo básico, Presentismo, Jubilación, Ley 19032, Obra social, Hs. Extras 50%), units, período, fecha de pago, lugar de pago, categoría, convenio and obra social, and totals such as SUELDO NETO. Built-in: Names, E-mail and Account numbers on; Addresses and License plates off, because they read concept lines such as 12345 - Plus día Feriado as an address or a plate; Amounts off (turn them on to hide the salary). To keep the employer readable, switch off Empleador and Domicilio.",
+  "language": "es",
+  "country": "AR",
+  "tags": [
+    "payslip",
+    "argentina",
+    "recibo de sueldo",
+    "recibo de haberes",
+    "liquidación de sueldo",
+    "salary",
+    "cuit",
+    "cuil",
+    "cbu",
+    "legajo",
+    "compliance"
+  ],
+  "patterns": [
+    {
+      "name": "CUIT / CUIL",
+      "regex": "(?=\\d)(?:(?<![\\d.,\\-–—‐‑−/])(?:2[034567]|3[034]|5[05])[ ]?[\\-–—‐‑−.][ ]?(?:\\d{8}|\\d{2}\\.\\d{3}\\.\\d{3})[ ]?[\\-–—‐‑−.][ ]?\\d(?![\\d\\-–—‐‑−/]|[.,]\\d)|(?<![\\d.,\\-/])(?:2[034567]|3[034]|5[05])[ ]\\d{8}[ ]\\d(?![ ]?\\d|[.,]\\d)|(?<![\\d.])(?=\\d{2}[ \\-.]?\\d{8}[ \\-.]?\\d(?!\\d))(?<=\\b(?:c\\.?[ ]?u\\.?[ ]?i\\.?[ ]?[tl]\\.?|cuit|cuil)(?:[ ]?(?:n[°º]|nro\\.?|no\\.|n[uú]m(?:ero|\\.)?|\\#))?(?:[ ](?:del[ ])?(?:empleador|empleado|trabajador|empresa))?[ \\t]{0,3}[:.\\-]?[ \\t]{0,6})\\d{2}[ \\-.]?\\d{8}[ \\-.]?\\d(?!\\d|[.,]\\d)|(?<![\\d.])(?=\\d{11}(?!\\d))(?<=\\b(?:c\\.?u\\.?i\\.?[tl]\\.?|cuit|cuil)[^\\n\\d]{0,30}\\n[^\\n\\d]{0,40})\\d{11}(?!\\d|[.,]\\d))",
+      "description": "CUIT of the employer and CUIL of the employee, 11 digits with a valid prefix (20, 23 to 27, 30, 33, 34, 50, 55): 20-12345678-9, 20 12345678 9, 30-12.345.678-9 (any dash), and 20123456789 after C.U.I.T., CUIT, C.U.I.L. or CUIL (also on the line under the label).",
+      "enabled": true
+    },
+    {
+      "name": "DNI",
+      "regex": "(?=\\d)(?:(?<![\\d.])(?=\\d{1,2}[.]?\\d{3}[.]?\\d{3}(?!\\d))(?<=\\b(?:d\\.?[ ]?n\\.?[ ]?i\\.?|documento(?:[ ]nacional(?:[ ]de[ ]identidad)?)?|doc\\.|(?:tipo[ ]y[ ])?(?:n(?:ro|[°º])\\.?|n[uú]mero)[ ]?(?:de[ ])?(?:doc(?:umento|\\.)?|dni|d\\.n\\.i\\.?))(?:[ ]?(?:n[°º]|nro\\.?|no\\.|n[uú]m(?:ero|\\.)?|\\#))?[ \\t]{0,3}[:.\\-]?[ \\t]{0,3}(?:(?:dni|d\\.n\\.i\\.?)[ \\t]{0,3})?)\\d{1,2}[.]?\\d{3}[.]?\\d{3}(?!\\d|[.,]\\d)|(?<![\\d.])(?=\\d{1,2}[.]?\\d{3}[.]?\\d{3}(?!\\d))(?<=\\b(?:d\\.?n\\.?i\\.?|documento)[ \\t]{0,3}:?[ \\t]{0,3}\\n[^\\n\\d]{0,40})\\d{1,2}[.]?\\d{3}[.]?\\d{3}(?!\\d|[.,]\\d))",
+      "description": "Documento Nacional de Identidad after DNI, D.N.I., Documento, Doc. or Nro. de documento: 12.345.678 or 12345678, also on the line under the label. The DNI inside a CUIL is hidden by CUIT / CUIL.",
+      "enabled": true
+    },
+    {
+      "name": "CBU / CVU",
+      "regex": "(?=\\d)(?<![\\d\\-.])(?:\\d{22}(?!\\d)|\\d{8}[ \\-]\\d{14}(?!\\d)|\\d{4}(?:[ ]\\d{4}){4}[ ]\\d{2}(?![ ]?\\d)|(?=\\d(?:[ \\-.]?\\d){21}(?![ \\-.]?\\d))(?<=\\b(?:c\\.?b\\.?u\\.?|c\\.?v\\.?u\\.?)(?:[ ]?(?:n[°º]|nro\\.?|no\\.|n[uú]m(?:ero|\\.)?|\\#))?[ \\t]{0,3}:?[ \\t]{0,6})\\d(?:[ \\-.]?\\d){21}(?![ \\-.]?\\d))|(?=[a-z0-9\\-]{1,20}\\.[a-z0-9\\-])\\b(?<=[ \\t:])(?<=\\balias(?:[ ](?:cbu|cvu))?[ \\t]{0,3}:?[ \\t]{0,6})[a-z0-9\\-]{1,20}(?:\\.[a-z0-9\\-]{1,20}){1,3}(?![\\w.])",
+      "description": "CBU and CVU, 22 digits (0123456789012345678901, 01234567 89012345678901, 0123 4567 8901 2345 6789 01, any separators after the CBU or CVU label), and the alias after Alias or Alias CBU (sol.rio.mesa).",
+      "enabled": true
+    },
+    {
+      "name": "Cuenta bancaria",
+      "regex": "(?=\\d(?:[\\-/ ]?\\d){5,21}(?!\\d|[.,]\\d))(?<![\\d.,\\-/])(?<=\\b(?:cuenta(?:[ ](?:corriente|sueldo|bancaria|de[ ]ahorros?|en[ ]pesos))?|cta\\.?(?:[ ](?:cte\\.?|corriente|sueldo|ahorro))?|caja[ ]de[ ]ahorros?|c\\.[ ]?a\\.|c\\.[ ]?c\\.)(?:[ ]?(?:n[°º]|nro\\.?|no\\.|n[uú]m(?:ero|\\.)?|\\#))?[ \\t]{0,3}:?[ \\t]{0,3}(?:(?:\\$|u\\$s|ars|pesos)[ \\t]{0,3})?)(?<!\\ba[ ]cuenta[ \\t]{0,3}:?[ \\t]{0,3}(?:\\$[ \\t]{0,3})?)\\d(?:[\\-/ ]?\\d){5,21}(?!\\d|[.,]\\d)",
+      "description": "Bank account number after Cuenta, Cuenta sueldo, Cuenta corriente, Cta., Caja de ahorro, C.A. or C.C., with or without N° and $: 4-123-0123456789-1, 123/456789/0, 0123456789. Not \"a cuenta\" (pago a cuenta) and not amounts.",
+      "enabled": true
+    },
+    {
+      "name": "Legajo",
+      "regex": "(?=[a-z]{0,3}\\-?\\d)\\b(?:(?<=[ \\t:.\\-])(?=(?:[a-z]{1,3}\\-?)?\\d)(?<=\\b(?:legajo|leg\\.|n(?:ro|[°º])\\.?[ ]?(?:de[ ])?legajo)(?:[ ]?(?:n[°º]|nro\\.?|no\\.|n[uú]m(?:ero|\\.)?|\\#))?[ \\t]{0,3}[:.\\-]?[ \\t]{0,3})(?:[a-z]{1,3}\\-?)?\\d{1,10}(?:[\\-/]\\d{1,4})?(?![\\w]|[.,]\\d)|(?<=\\p{L}[ ]|\\p{L},[ ])(?=\\d{3,10}(?![\\w]|[.,/\\-]\\d))(?<=\\blegajo[^\\n]{0,100}\\n[^\\n]{0,100}\\p{L}{2},?[ ])(?<!(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|a[ñn]o|mes|per[ií]odo)[ ])\\d{3,10}(?![\\w]|[.,/\\-]\\d))",
+      "description": "Employee number after Legajo, Leg., Nro. Legajo or N° de legajo (Legajo: 4521, Leg. A-1234), and in a row of column headers the number right after the employee name on the line under Legajo.",
+      "enabled": true
+    },
+    {
+      "name": "Empleado",
+      "regex": "(?-i)(?=[A-ZÁÉÍÓÚÜÑ][A-ZÁÉÍÓÚÜÑ'’\\- ]{1,80},)(?<![\\p{L}\\d.,'’\\-])(?!(?:TOTAL|SUBTOTAL|SUELDO|NETO|COSTO|HABERES|DESCUENTOS?|REMUNERACI[OÓ]N(?:ES)?|APORTES?|CONTRIBUCI[OÓ]N(?:ES)?|SON|PESOS|IMPORTE|FECHA|PER[IÍ]ODO|CONCEPTO|BANCO|CUIL|CUIT|DNI|LEGAJO|CATEGOR[IÍ]A|EMPLEADO|EMPLEADOR|EMPRESA|DOMICILIO|LOCALIDAD|PROVINCIA)(?![\\p{L}]))[A-ZÁÉÍÓÚÜÑ][A-ZÁÉÍÓÚÜÑ'’\\-]{1,24}(?:[ ](?:(?:DE|DEL|LA|LAS|LOS|DI|DA)[ ]){0,2}[A-ZÁÉÍÓÚÜÑ][A-ZÁÉÍÓÚÜÑ'’\\-]{1,24}){0,3},[ ]{0,2}[A-ZÁÉÍÓÚÜÑ][A-ZÁÉÍÓÚÜÑ'’\\-]{1,24}(?:[ ][A-ZÁÉÍÓÚÜÑ][A-ZÁÉÍÓÚÜÑ'’\\-]{0,24}){0,3}(?![\\p{L}\\d])|(?=[A-ZÁÉÍÓÚÜÑ][\\p{L}])\\b(?<=[ \\t:])(?<=\\b(?i:apellidos?[ ]?(?:y|/)[ ]?nombres?|nombres?[ ]?(?:y|/)[ ]?apellidos?|empleado|trabajador(?:a)?|agente|beneficiario)[ \\t]{0,3}:[ \\t]{0,6})[A-ZÁÉÍÓÚÜÑ][\\p{L}'’\\-]{1,24}(?:,?[ ](?:(?:de|del|la|las|los|y|DE|DEL|LA|LAS|LOS|Y)[ ]){0,2}(?!(?i:(?:n(?:ro|[°º])|legajo|leg|cuil|cuit|c\\.u\\.i\\.[lt]|categor[ií]a|fecha|fec|sueldo|cargo|puesto|sector|secci[oó]n|ingreso|antig[üu]edad|antig|dni|d\\.n\\.i|documento|domicilio|convenio|per[ií]odo|mes|a[ñn]o|banco|lugar|localidad|provincia|c[oó]digo|tel[eé]fono|tel|firma|total|importe|concepto|cantidad|haberes|descuentos|obra|remuneraci[oó]n|b[aá]sico|empleador|empleado|empresa|apellidos?|nombres?))(?![\\p{L}]))[A-ZÁÉÍÓÚÜÑ][\\p{L}'’\\-]{1,24}){0,4}|(?=[A-ZÁÉÍÓÚÜÑ][\\p{L}])\\b(?<=[ \\t])(?<=\\b(?i:apellidos?[ ]?(?:y|/)[ ]?nombres?|nombres?[ ]?(?:y|/)[ ]?apellidos?)[ \\t]{1,6})(?!(?i:(?:n(?:ro|[°º])|legajo|leg|cuil|cuit|c\\.u\\.i\\.[lt]|categor[ií]a|fecha|fec|sueldo|cargo|puesto|sector|secci[oó]n|ingreso|antig[üu]edad|antig|dni|d\\.n\\.i|documento|domicilio|convenio|per[ií]odo|mes|a[ñn]o|banco|lugar|localidad|provincia|c[oó]digo|tel[eé]fono|tel|firma|total|importe|concepto|cantidad|haberes|descuentos|obra|remuneraci[oó]n|b[aá]sico|empleador|empleado|empresa|apellidos?|nombres?))(?![\\p{L}]))[A-ZÁÉÍÓÚÜÑ][\\p{L}'’\\-]{1,24}(?:,?[ ](?:(?:de|del|la|las|los|y|DE|DEL|LA|LAS|LOS|Y)[ ]){0,2}(?!(?i:(?:n(?:ro|[°º])|legajo|leg|cuil|cuit|c\\.u\\.i\\.[lt]|categor[ií]a|fecha|fec|sueldo|cargo|puesto|sector|secci[oó]n|ingreso|antig[üu]edad|antig|dni|d\\.n\\.i|documento|domicilio|convenio|per[ií]odo|mes|a[ñn]o|banco|lugar|localidad|provincia|c[oó]digo|tel[eé]fono|tel|firma|total|importe|concepto|cantidad|haberes|descuentos|obra|remuneraci[oó]n|b[aá]sico|empleador|empleado|empresa|apellidos?|nombres?))(?![\\p{L}]))[A-ZÁÉÍÓÚÜÑ][\\p{L}'’\\-]{1,24}){0,4}|(?=[A-ZÁÉÍÓÚÜÑ][\\p{L}'’\\-]{1,24},?[ ](?:(?:de|del|la|las|los|y|DE|DEL|LA|LAS|LOS|Y)[ ]){0,2}[A-ZÁÉÍÓÚÜÑ])\\b(?<![\\p{L}.,][ ])(?<=\\b(?i:apellidos?[ ]?(?:y|/)[ ]?nombres?|nombres?[ ]?(?:y|/)[ ]?apellidos?)[^\\n]{0,100}\\n[^\\n\\p{L}]{0,40})(?!(?i:(?:n(?:ro|[°º])|legajo|leg|cuil|cuit|c\\.u\\.i\\.[lt]|categor[ií]a|fecha|fec|sueldo|cargo|puesto|sector|secci[oó]n|ingreso|antig[üu]edad|antig|dni|d\\.n\\.i|documento|domicilio|convenio|per[ií]odo|mes|a[ñn]o|banco|lugar|localidad|provincia|c[oó]digo|tel[eé]fono|tel|firma|total|importe|concepto|cantidad|haberes|descuentos|obra|remuneraci[oó]n|b[aá]sico|empleador|empleado|empresa|apellidos?|nombres?))(?![\\p{L}]))[A-ZÁÉÍÓÚÜÑ][\\p{L}'’\\-]{1,24}(?:,?[ ](?:(?:de|del|la|las|los|y|DE|DEL|LA|LAS|LOS|Y)[ ]){0,2}(?!(?i:(?:n(?:ro|[°º])|legajo|leg|cuil|cuit|c\\.u\\.i\\.[lt]|categor[ií]a|fecha|fec|sueldo|cargo|puesto|sector|secci[oó]n|ingreso|antig[üu]edad|antig|dni|d\\.n\\.i|documento|domicilio|convenio|per[ií]odo|mes|a[ñn]o|banco|lugar|localidad|provincia|c[oó]digo|tel[eé]fono|tel|firma|total|importe|concepto|cantidad|haberes|descuentos|obra|remuneraci[oó]n|b[aá]sico|empleador|empleado|empresa|apellidos?|nombres?))(?![\\p{L}]))[A-ZÁÉÍÓÚÜÑ][\\p{L}'’\\-]{1,24}){1,4}",
+      "description": "Employee name: APELLIDO, NOMBRE written in capitals anywhere (PEREYRA, JUAN CARLOS), the name after Apellido y Nombre(s), Nombre y Apellido, Empleado:, Trabajador: or Agente:, and the name on the line under Apellido y Nombre. Column headers and totals in capitals (TOTAL, SUELDO NETO) stay visible.",
+      "enabled": true
+    },
+    {
+      "name": "Empleador",
+      "regex": "(?-i)(?=[A-ZÁÉÍÓÚÜÑ][\\p{L}0-9&'’.\\-])\\b(?<=[ \\t:])(?<=(?:^|\\n)[ \\t]{0,6}(?i:empresa|raz[oó]n[ ]social|denominaci[oó]n|nombre[ ]de[ ]la[ ]empresa|empleador)[ \\t]{0,6}:?[ \\t]{1,40})(?!(?i:(?:n(?:ro|[°º])|legajo|leg|cuil|cuit|c\\.u\\.i\\.[lt]|categor[ií]a|fecha|fec|sueldo|cargo|puesto|sector|secci[oó]n|ingreso|antig[üu]edad|antig|dni|d\\.n\\.i|documento|domicilio|convenio|per[ií]odo|mes|a[ñn]o|banco|lugar|localidad|provincia|c[oó]digo|tel[eé]fono|tel|firma|total|importe|concepto|cantidad|haberes|descuentos|obra|remuneraci[oó]n|b[aá]sico|empleador|empleado|empresa|apellidos?|nombres?))(?![\\p{L}]))[A-ZÁÉÍÓÚÜÑ][\\p{L}0-9&'’.\\-]{0,30}(?:[ ](?:(?:de|del|la|las|los|y|e)[ ]){0,2}[A-ZÁÉÍÓÚÜÑ0-9&][\\p{L}0-9&'’.\\-]{0,30}){0,7}|(?=[A-ZÁÉÍÓÚÜÑ][\\p{L}0-9&'’.\\-])\\b(?<=[ \\t:])(?<=\\b(?i:raz[oó]n[ ]social|empleador|empresa)[ \\t]{0,3}:[ \\t]{0,20})[A-ZÁÉÍÓÚÜÑ][\\p{L}0-9&'’.\\-]{0,30}(?:[ ](?:(?:de|del|la|las|los|y|e)[ ]){0,2}[A-ZÁÉÍÓÚÜÑ0-9&][\\p{L}0-9&'’.\\-]{0,30}){0,7}|(?=[A-ZÁÉÍÓÚÜÑ][\\p{L}&'’\\-])\\b(?<![\\p{L}\\d&.\\-])(?!(?i:empresa|raz[oó]n|social|empleador|denominaci[oó]n)(?![\\p{L}]))(?:[A-ZÁÉÍÓÚÜÑ][\\p{L}&'’\\-][\\p{L}0-9&'’.\\-]{0,29}[ ](?:(?:de|del|la|las|los|y|e)[ ]){0,2}){1,6}(?:S\\.[ ]?A\\.(?:[ ]?U\\.)?|S\\.[ ]?R\\.[ ]?L\\.|S\\.[ ]?A\\.[ ]?S\\.|S\\.[ ]?C\\.[ ]?A\\.|S\\.[ ]?H\\.|S\\.[ ]?E\\.|S\\.[ ]?A\\.[ ]?I\\.[ ]?C\\.(?:[ ]?(?:y[ ]?)?[FI]\\.)?|S\\.[ ]?A\\.[ ]?C\\.[ ]?I\\.(?:[ ]?(?:y[ ]?)?[FA]\\.)?|S\\.[ ]?A|S\\.[ ]?R\\.[ ]?L|SA|SRL|SAS|SAU|SAIC|SACI|SH|SCA|Coop\\.?(?:[ ]Ltda\\.?)?|Cooperativa(?:[ ]Ltda\\.?)?|Ltda\\.?)(?!\\.?[\\p{L}\\d])",
+      "description": "Employer: the name after Empresa, Razón social, Denominación or Empleador (Empresa Ejemplo Servicios S.A.), and any company name ending in S.A., S.R.L., S.A.S., S.A.U., S.H., SRL, SA or Coop. Ltda. (S.A.C., the aguinaldo, stays visible). Switch it off to keep the employer readable.",
+      "enabled": true
+    },
+    {
+      "name": "Domicilio",
+      "regex": "(?=[\\p{L}\\d])\\b(?:(?<=[ \\t])(?<=\\b(?:domicilio(?:[ ](?:legal|fiscal|real|particular|comercial|laboral|constituido|del[ ]empleador|del[ ]empleado|del[ ]trabajador))?|direcci[oó]n|dom\\.(?:[ ](?:legal|fiscal|real))?|localidad|c[oó]digo[ ]postal)[ \\t]{0,3}:?[ \\t]{1,40})(?!(?:legal|fiscal|real|particular|comercial|laboral|localidad|provincia|c[oó]digo|cp|c\\.p\\.|tel[eé]?|cuit|c\\.u\\.i\\.[tl]|fecha|categor[ií]a|cuil)(?![\\p{L}]))[\\p{L}\\d][^\\n]{0,90}?(?=[ \\t]{0,5}(?:\\r?\\n|(?![\\s\\S]))|[ \\t]{2,}|[ \\t](?:c\\.?u\\.?i\\.?[tl]\\.?|tel(?:[eé]fono|\\.)?|e-?mail|correo)(?![\\p{L}]))|(?<=\\n)(?<=(?:^|\\n)[ \\t]{0,6}(?:domicilio(?:[ ](?:legal|fiscal|real|particular))?|direcci[oó]n)[ \\t]{0,3}:?[ \\t]{0,3}\\n)(?!(?:legal|fiscal|real|particular|comercial|laboral|localidad|provincia|c[oó]digo|cp|c\\.p\\.|tel[eé]?|cuit|c\\.u\\.i\\.[tl]|fecha|categor[ií]a|cuil)(?![\\p{L}]))[\\p{L}\\d][^\\n]{0,90}?(?=[ \\t]{0,5}(?:\\r?\\n|(?![\\s\\S]))))",
+      "description": "Address after Domicilio, Domicilio legal, Domicilio fiscal, Dirección, Localidad or Código postal, to the end of the line or the next label (CUIT, Tel.): Av. Siempreviva 742 P. 3 (1406) Ciudad Ejemplo. Also on the line under a Domicilio label.",
+      "enabled": true
+    },
+    {
+      "name": "Fecha de ingreso",
+      "regex": "(?=\\d)(?:(?<!\\d)(?=\\d{1,2}[ ]?[/.\\-][ ]?\\d{1,2}[ ]?[/.\\-])(?<=\\b(?:(?:fecha|fec\\.?|f\\.)[ ]?(?:de[ ])?(?:ingreso|ingr\\.?|alta)|ingreso)[ \\t]{0,3}:?[ \\t]{0,6})(?:0?[1-9]|[12]\\d|3[01])[ ]?[/.\\-][ ]?(?:0?[1-9]|1[0-2])[ ]?[/.\\-][ ]?(?:19|20)?\\d{2}(?![\\d/]|[.\\-]\\d)|(?<!\\d)(?=\\d{1,2}[ ]?[/.\\-][ ]?\\d{1,2}[ ]?[/.\\-])(?<=\\b(?:(?:fecha|fec\\.?|f\\.)[ ]?(?:de[ ])?alta|ingreso|ingr\\.)[^\\n\\d]{0,80}\\n(?:[^\\n\\d]{0,80}\\n){0,4}[^\\n/]{0,80})(?<!\\d)(?:0?[1-9]|[12]\\d|3[01])[ ]?[/.\\-][ ]?(?:0?[1-9]|1[0-2])[ ]?[/.\\-][ ]?(?:19|20)?\\d{2}(?![\\d/]|[.\\-]\\d))",
+      "description": "Hire date after Fecha de ingreso, Fec. Ingreso, F. Ingreso, Fecha de alta or Ingreso (06/10/2020), and under its label in a row of column headers (the first date of the next line with numbers).",
+      "enabled": true
+    },
+    {
+      "name": "Antigüedad",
+      "regex": "(?=\\d)(?:(?<!\\d)\\d{1,2}[ ]?(?:a[ñn]os?|a\\.)[ ]?,?[ \\t\\n]{0,3}\\d{1,2}[ ]?(?:mes(?:es)?|m\\.)(?:[ ]?,?[ \\t\\n]{0,3}(?:y[ ])?\\d{1,2}(?:[ \\t\\n]{0,3}(?:d[ií]as?|d\\.))?(?![\\d/]))?(?:[ \\t\\n]{0,3}[\\-–][ \\t]{0,3}(?:0?[1-9]|[12]\\d|3[01])[ ]?[/.\\-][ ]?(?:0?[1-9]|1[0-2])[ ]?[/.\\-][ ]?(?:19|20)?\\d{2}(?![\\d/]|[.\\-]\\d))?|(?<!\\d)(?=\\d{1,2}[ ]?[/.\\-][ ]?\\d{1,2}[ ]?[/.\\-])(?<=\\bd[ií]as[ \\t]{0,3}[\\-–][ \\t]{0,3})(?:0?[1-9]|[12]\\d|3[01])[ ]?[/.\\-][ ]?(?:0?[1-9]|1[0-2])[ ]?[/.\\-][ ]?(?:19|20)?\\d{2}(?![\\d/]|[.\\-]\\d)|(?<!\\d)(?=\\d{1,2}[ ]?(?:[/.\\-]|a[ñn]o))(?<=\\b(?:antig[üu]edad|antig\\.)(?:[ ](?:reconocida|desde|al))?[ \\t]{0,3}:?[ \\t]{0,6})(?:(?:0?[1-9]|[12]\\d|3[01])[ ]?[/.\\-][ ]?(?:0?[1-9]|1[0-2])[ ]?[/.\\-][ ]?(?:19|20)?\\d{2}(?![\\d/]|[.\\-]\\d)|\\d{1,2}[ ]?a[ñn]os?(?:[ ]?,?[ ]?\\d{1,2}[ ]?mes(?:es)?)?(?:[ ]?,?[ ]?(?:y[ ])?\\d{1,2}[ ]?d[ií]as?)?))",
+      "description": "Seniority, which tells the hire date: 3 años, 5 meses, 12 días (Año, Meses, Dias), with the date after it (- 06/10/2020), also when it wraps to a second line, and the date or years after Antigüedad, Antig. or Antigüedad reconocida. The units of \"Adicional por antigüedad\" in the table stay visible.",
+      "enabled": true
+    }
+  ],
+  "builtin": {
+    "email": true,
+    "name": true,
+    "address": false,
+    "ip": false,
+    "url": false,
+    "amount": false,
+    "accountNumber": true,
+    "licensePlate": false
+  }
+}

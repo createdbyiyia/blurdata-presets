@@ -1,6 +1,6 @@
 {
-  "version": 55,
-  "updated": "2026-11-30T21:00",
+  "version": 56,
+  "updated": "2026-12-02T12:51",
   "schema": "https://github.com/createdbyiyia/blurdata-presets/blob/main/CONTRIBUTING.md",
   "appWindows": {
     "minimumVersion": "1.7.2"
@@ -812,6 +812,30 @@
       "path": "presets/us/bank-statement.json",
       "url": "https://raw.githubusercontent.com/createdbyiyia/blurdata-presets/main/presets/us/bank-statement.json",
       "minAppVersion": "1.6.5"
+    },
+    {
+      "id": "ar.recibo-sueldo",
+      "presetVersion": 1,
+      "name": "Argentina Payslip (Recibo de sueldo)",
+      "emoji": "🇦🇷",
+      "language": "es",
+      "country": "AR",
+      "description": "Argentine payslips (recibo de sueldo, recibo de haberes, liquidación de sueldo, Ley 20.744 art. 140). Hides the CUIT of the employer and the CUIL of the employee (20-12345678-9), the DNI after its label, CBU, CVU and alias, the bank account after Cuenta, Cta. or Caja de ahorro, the legajo, the employee name (APELLIDO, NOMBRE, and after Apellido y Nombre, also on the line under it), the employer (after Empresa or Razón social, and names ending in S.A., S.R.L., S.A.S.), the address after Domicilio, Dirección or Localidad, the fecha de ingreso and the antigüedad (3 años, 5 meses, 12 días - 06/10/2020), also when the labels are a row of column headers with the values on the line under them. Keeps every amount, the concept codes and descriptions (Sueldo básico, Presentismo, Jubilación, Ley 19032, Obra social, Hs. Extras 50%), units, período, fecha de pago, lugar de pago, categoría, convenio and obra social, and totals such as SUELDO NETO. Built-in: Names, E-mail and Account numbers on; Addresses and License plates off, because they read concept lines such as 12345 - Plus día Feriado as an address or a plate; Amounts off (turn them on to hide the salary). To keep the employer readable, switch off Empleador and Domicilio.",
+      "tags": [
+        "payslip",
+        "argentina",
+        "recibo de sueldo",
+        "recibo de haberes",
+        "liquidación de sueldo",
+        "salary",
+        "cuit",
+        "cuil",
+        "cbu",
+        "legajo",
+        "compliance"
+      ],
+      "path": "presets/ar/recibo-sueldo.json",
+      "url": "https://raw.githubusercontent.com/createdbyiyia/blurdata-presets/main/presets/ar/recibo-sueldo.json"
     }
   ],
   "recognition": {
