@@ -1,0 +1,18 @@
+#!/bin/sh
+# Before main is pushed, tools/check-presets.py compares every preset with the published one (the remote main)
+# and stops the push when a preset turns off a detector that is not declared: BD_ALLOW_OFF="id:key,key" git push
+# Install: cp tools/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+cd "$(git rev-parse --show-toplevel)" || exit 1
+zero=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$remote_ref" = "refs/heads/main" ] || continue
+  [ "$local_sha" = "$zero" ] && { echo "pre-push: main cannot be deleted"; exit 1; }
+  if [ "$local_sha" != "$(git rev-parse HEAD)" ] || [ -n "$(git status --porcelain -- presets catalog.json recognition.json)" ]; then
+    echo "pre-push: commit the presets and push main from the checked-out branch, so the check sees what gets published"
+    exit 1
+  fi
+  base=origin/main
+  [ "$remote_sha" != "$zero" ] && git cat-file -e "$remote_sha" 2>/dev/null && base=$remote_sha
+  python3 tools/check-presets.py --base "$base" || { echo "pre-push: push stopped, see the errors above"; exit 1; }
+done
+exit 0

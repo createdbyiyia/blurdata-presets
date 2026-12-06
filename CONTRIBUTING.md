@@ -126,7 +126,7 @@ change: a sign that appears in other kinds of documents makes wrong suggestions.
 
 ## Review checklist (what maintainer checks)
 
-- [ ] `python3 tools/check-presets.py` reports 0 errors (structure, versions in sync with `catalog.json`, unique pattern names)
+- [ ] `python3 tools/check-presets.py` reports 0 errors (structure, versions in sync with `catalog.json`, unique pattern names, no detector turned off without `--allow-off`; the `tools/pre-push` hook runs it before every push to main)
 - [ ] `python3 tools/check-recognition.py` reports 0 errors when `recognition.json` changed
 - [ ] Regex compiles in Swift's `NSRegularExpression`
 - [ ] No catastrophic backtracking (tested with 50KB random text input, returns in <100ms)

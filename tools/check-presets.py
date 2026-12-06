@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """Structure checks for catalog.json and every preset it lists.
 
-usage: python3 tools/check-presets.py        (from the repository root, or any folder)
+usage: python3 tools/check-presets.py [--base REF] [--allow-off ID:key,key ...]
+
+Errors (exit status 1), besides the structure checks below:
+  - a preset turns off (builtin false) a detector that its published version (REF, default origin/main) did
+    not turn off, or a new preset turns one off. The apps apply preset updates on launch, so this silently
+    stops covering that data for every user who has the preset. Publish it only on purpose, declaring each
+    key: --allow-off us.example:name,email (or BD_ALLOW_OFF="us.example:name,email" for the pre-push hook)
 
 Errors (exit status 1):
   - catalog.json: version, presets list, unique ids, path and url of every entry (url ends with the path)
@@ -17,6 +23,7 @@ Regexes are not compiled here (Python's engine is not the app's NSRegularExpress
 """
 import json
 import os
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,6 +34,50 @@ errors, warnings = [], []
 
 def err(msg):
     errors.append(msg)
+
+
+def published(path, base):
+    """The preset as it is at `base` (what the apps download today), or None for a new preset."""
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "show", "%s:%s" % (base, path)], capture_output=True, check=True).stdout
+        return json.loads(out)
+    except (subprocess.CalledProcessError, ValueError, OSError):
+        return None
+
+
+def check_turned_off(entry, data, base, allowed):
+    pid = entry["id"]
+    old = published(entry.get("path", ""), base)
+    before = (old or {}).get("builtin") or {}
+    now = data.get("builtin") or {}
+    off = sorted(k for k, v in now.items() if v is False and before.get(k) is not False and k not in allowed.get(pid, ()))
+    if not off:
+        return
+    if old is None:
+        err("%s: new preset turns off %s: whoever installs it stops having that data covered. If intended: --allow-off %s:%s"
+            % (pid, ", ".join(off), pid, ",".join(off)))
+    else:
+        err("%s v%s: turns off %s, which v%s left on: every user who has it loses that detector on the next launch. If intended: --allow-off %s:%s"
+            % (pid, data.get("version"), ", ".join(off), old.get("version"), pid, ",".join(off)))
+
+
+def parse_args(argv):
+    base, allowed = "origin/main", {}
+    specs = [x for x in os.environ.get("BD_ALLOW_OFF", "").split() if x]
+    i = 0
+    while i < len(argv):
+        if argv[i] == "--base" and i + 1 < len(argv):
+            base = argv[i + 1]
+            i += 2
+        elif argv[i] == "--allow-off" and i + 1 < len(argv):
+            specs.append(argv[i + 1])
+            i += 2
+        else:
+            sys.exit("unknown argument %r (usage: check-presets.py [--base REF] [--allow-off ID:key,key ...])" % argv[i])
+    for spec in specs:
+        pid, _, keys = spec.partition(":")
+        allowed.setdefault(pid, set()).update(k for k in keys.split(",") if k)
+    return base, allowed
 
 
 def check_preset(entry, data):
@@ -62,6 +113,7 @@ def check_preset(entry, data):
 
 
 def main():
+    base, allowed = parse_args(sys.argv[1:])
     with open(os.path.join(ROOT, "catalog.json"), encoding="utf-8") as fh:
         cat = json.load(fh)
     if not isinstance(cat.get("version"), int):
@@ -97,6 +149,7 @@ def main():
             err("%s: %s is not valid JSON (%s)" % (pid, path, x))
             continue
         check_preset(e, data)
+        check_turned_off(e, data, base, allowed)
     for folder, _, files in os.walk(os.path.join(ROOT, "presets")):
         for f in files:
             full = os.path.normpath(os.path.join(folder, f))
@@ -106,7 +159,8 @@ def main():
         print("warning: " + w)
     for e in errors:
         print("ERROR: " + e)
-    print("catalog v%s, %d presets, %d errors, %d warnings" % (cat.get("version"), len(entries), len(errors), len(warnings)))
+    print("catalog v%s, %d presets, %d errors, %d warnings (detectors compared with %s)"
+          % (cat.get("version"), len(entries), len(errors), len(warnings), base))
     return 1 if errors else 0
 
 
