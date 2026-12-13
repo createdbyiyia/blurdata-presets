@@ -1,6 +1,6 @@
 {
-  "version": 56,
-  "updated": "2026-12-02T12:51",
+  "version": 57,
+  "updated": "2026-12-13T14:00",
   "schema": "https://github.com/createdbyiyia/blurdata-presets/blob/main/CONTRIBUTING.md",
   "appWindows": {
     "minimumVersion": "1.7.2"
@@ -836,6 +836,34 @@
       ],
       "path": "presets/ar/recibo-sueldo.json",
       "url": "https://raw.githubusercontent.com/createdbyiyia/blurdata-presets/main/presets/ar/recibo-sueldo.json"
+    },
+    {
+      "id": "au.tax-finance",
+      "presetVersion": 1,
+      "name": "Australian Tax & Financial Documents",
+      "emoji": "🇦🇺",
+      "language": "en",
+      "country": "AU",
+      "description": "Australian tax and financial documents: the ATO individual tax return and notice of assessment, bank statements (CBA, Westpac, NAB, ANZ and others), home and investment loan statements, investment property records and invoices. Hides the tax file number (TFN, 9 digits or the older 8, after its label, and 123 456 782 alone in its box), the BSB (062-000), bank, card, offset and loan account numbers after their label and after a BSB, credit and debit card numbers (full and masked), the Medicare number with the IRN, the date of birth after its label, customer, client, member and policy numbers, the CRN, the ATO payment reference number and other references after their label, the driver licence number of any state after its label and the passport number, plus names, addresses, e-mail and the barcodes and QR codes of bills. Keeps everything needed for financial analysis: amounts, balances, income, expenses, deductions, interest rates and charges, transaction dates and descriptions, statement periods, the Medicare levy, ABNs and ACNs, biller codes, invoice numbers and the bank's phone numbers. Built-in: Names, Addresses, E-mail, Account numbers and Barcodes on; Amounts and License plates off, so figures stay readable. Limits: TFN and Medicare check digits are not verified (format and label only); a value whose label sits in another column of a scan, and a licence or customer number with no label, are not found and need a manual box; bank details of a business on its invoice are covered too; signatures need the Signatures switch or a manual box.",
+      "tags": [
+        "tax",
+        "tax return",
+        "australia",
+        "ato",
+        "notice of assessment",
+        "tfn",
+        "bsb",
+        "bank statement",
+        "loan statement",
+        "home loan",
+        "investment property",
+        "invoice",
+        "medicare",
+        "centrelink",
+        "privacy"
+      ],
+      "path": "presets/au/tax-finance.json",
+      "url": "https://raw.githubusercontent.com/createdbyiyia/blurdata-presets/main/presets/au/tax-finance.json"
     }
   ],
   "recognition": {

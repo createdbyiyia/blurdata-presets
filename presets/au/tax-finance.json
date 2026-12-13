@@ -1,0 +1,93 @@
+{
+  "id": "au.tax-finance",
+  "version": 1,
+  "name": "Australian Tax & Financial Documents",
+  "emoji": "🇦🇺",
+  "description": "Australian tax and financial documents: the ATO individual tax return and notice of assessment, bank statements (CBA, Westpac, NAB, ANZ and others), home and investment loan statements, investment property records and invoices. Hides the tax file number (TFN, 9 digits or the older 8, after its label, and 123 456 782 alone in its box), the BSB (062-000), bank, card, offset and loan account numbers after their label and after a BSB, credit and debit card numbers (full and masked), the Medicare number with the IRN, the date of birth after its label, customer, client, member and policy numbers, the CRN, the ATO payment reference number and other references after their label, the driver licence number of any state after its label and the passport number, plus names, addresses, e-mail and the barcodes and QR codes of bills. Keeps everything needed for financial analysis: amounts, balances, income, expenses, deductions, interest rates and charges, transaction dates and descriptions, statement periods, the Medicare levy, ABNs and ACNs, biller codes, invoice numbers and the bank's phone numbers. Built-in: Names, Addresses, E-mail, Account numbers and Barcodes on; Amounts and License plates off, so figures stay readable. Limits: TFN and Medicare check digits are not verified (format and label only); a value whose label sits in another column of a scan, and a licence or customer number with no label, are not found and need a manual box; bank details of a business on its invoice are covered too; signatures need the Signatures switch or a manual box.",
+  "language": "en",
+  "country": "AU",
+  "tags": [
+    "tax",
+    "tax return",
+    "australia",
+    "ato",
+    "notice of assessment",
+    "tfn",
+    "bsb",
+    "bank statement",
+    "loan statement",
+    "home loan",
+    "investment property",
+    "invoice",
+    "medicare",
+    "centrelink",
+    "privacy"
+  ],
+  "patterns": [
+    {
+      "name": "TFN",
+      "regex": "(?:(?<![\\d\\-/.,])(?<!\\d[ \\-])(?=\\d{2,3}[ \\-]?\\d{3}[ \\-]?\\d{2})(?<=(?:\\bT\\.?F\\.?N\\b\\.?|\\btax[ \\t]?file[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#))[^\\n\\d]{0,40}|(?:\\bT\\.?F\\.?N\\b\\.?|\\btax[ \\t]?file[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#))[^\\n\\d]{0,60}\\n[^\\n\\d]{0,40})(?:\\d{3}[ \\-]?\\d{3}[ \\-]?\\d{3}|\\d{2}[ \\-]?\\d{3}[ \\-]?\\d{3}|\\d{3}[ \\-]?\\d{3}[ \\-]?\\d{2})(?!\\d|[.,]\\d|[ \\-]\\d{3}(?!\\d))|(?=\\d{3}[ ]\\d{3}[ ]\\d{3}[ \\t]{0,3}(?:$|\\r?\\n))(?<=^[ \\t]{0,3}|\\n[ \\t]{0,3})\\d{3}[ ]\\d{3}[ ]\\d{3})",
+      "description": "Tax file number: 9 digits (123 456 782, 123456782, 123-456-782) or an older 8-digit TFN after TFN, T.F.N. or Tax file number, on the same line or, in a PDF, on the line under a header row; and a 9-digit number written 123 456 782 alone on its line, as scans show the TFN box. ABN and ACN numbers stay visible.",
+      "enabled": true
+    },
+    {
+      "name": "BSB",
+      "regex": "(?:(?<![\\d\\-/.,$])(?<!\\d[ \\t:.\\-–]{0,3})(?!13[ ]?\\d{2}[ ]?\\d{2}(?!\\d))(?=(?:\\d{3}(?:[ ]?[\\-–][ ]?|[ ])?\\d{3}|\\d{2}[ ]\\d{4})(?!\\d|[.,]\\d|[\\-–/]\\d))(?<=(?:\\bBSB(?:[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#|code))?|\\bbank[ \\t/\\-]{1,3}state[ \\t/\\-]{1,3}branch|\\bbranch[ \\t]?(?:number|no\\.?|code))[^\\n\\d]{0,30}|(?:\\bBSB(?:[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#|code))?|\\bbank[ \\t/\\-]{1,3}state[ \\t/\\-]{1,3}branch|\\bbranch[ \\t]?(?:number|no\\.?|code))[^\\n\\d]{0,60}\\n[^\\n\\d]{0,40})(?:\\d{3}(?:[ ]?[\\-–][ ]?|[ ])?\\d{3}|\\d{2}[ ]\\d{4})(?!\\d|[.,]\\d|[\\-–/]\\d)|(?<![\\d\\-/.,$])(?<!\\d[ ])\\d{3}[\\-–]\\d{3}(?=[ ]{1,3}(?:\\d{5,10}|\\d{4}[ ]\\d{4})(?!\\d|[.,]\\d|[\\-–/]\\d)))",
+      "description": "BSB number: 6 digits (062-000, 062 000, 062000, 06 2000) after BSB, BSB number, Bank/State/Branch or Branch number, on the same line or on the line under a header row; and a 123-456 number followed by an account number (Transfer to 062-000 12345678). 13 numbers (13 22 21) stay visible.",
+      "enabled": true
+    },
+    {
+      "name": "Account",
+      "regex": "(?:(?<![A-Za-z0-9.,$/\\-])(?<!\\d[ \\t:.\\-–]{0,3})(?=(?-i:[A-Z]{1,3})-?\\d(?:[ \\-–]{0,2}\\d){4}|\\d(?:[ \\-–]{0,2}\\d){4}|[X*•]{2})(?!\\d{1,4}[/.\\-–]\\d{1,2}[/.\\-–]\\d{1,4}(?![A-Za-z0-9]))(?!(?:19|20)\\d{2}[\\-–/](?:\\d{2}|(?:19|20)\\d{2})(?![A-Za-z0-9]))(?:(?<=(?:\\b(?:account|acct\\.?|a/c)(?:[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#|id|details))?|\\bloan[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#|id)|\\bfacility[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#|id))(?:[ \\t]?\\([^()\\n\\d]{1,20}\\))?[ \\t]{0,3}(?:[:.#=\\-–—][ \\t]{0,3}){0,2}[ \\t]{0,12})|(?<=(?:^|\\n|[ ]{2}|\\t)[ \\t]{0,20}(?:\\b(?:account|acct\\.?|a/c)[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#)|\\bloan[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#|id)|\\bfacility[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#|id))[^\\n\\d]{0,60}\\n[^\\n\\d]{0,40})(?!13[ ]?\\d{2}[ ]?\\d{2}(?!\\d)|1[38]00[ ]?\\d{3}[ ]?\\d{3}|0[2378][ ]?\\d{4}[ ]?\\d{4}|04\\d{2}[ ]?\\d{3}[ ]?\\d{3}))(?:(?:[X*•]{2,}[ \\-]?){1,4}\\d{3,6}(?![A-Za-z0-9])|(?:(?-i:[A-Z]{1,3})-?)?\\d{1,10}(?:(?:[\\-–]|[ ]{1,2}(?=\\d{3}|\\d{2}(?![\\d/.,\\-–]|[ ]?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec))))\\d{1,10}){0,5}(?!\\d|[.,]\\d|%))|(?<![\\d\\-/.,$])(?=\\d{4})(?<=(?<![\\d\\-/.,$])\\d{3}[\\-–]\\d{3}[ ]{1,3})(?:\\d{5,10}|\\d{4}[ ]\\d{4})(?!\\d|[.,]\\d|[\\-–/]\\d)|(?<![A-Za-z0-9*•])(?:[X*•]{2,}-?\\d{3,6}|(?:[X*•]{4}[ \\-]){1,3}(?!(?:19|20)\\d{2}(?!\\d))\\d{4})(?![A-Za-z0-9]))",
+      "description": "Bank, card, offset and loan account number after Account, Account number, Acct, A/c, Loan account, Loan number, Loan ID or Facility number (1234 5678, 12-345-6789, 1234-56789, 06 2000 1234 5678, LN-0045678), also on the line under an Account number column header; the account number after a 123-456 BSB; and masked numbers (xx5678, XXXX1234). Balances, amounts, dates and phone numbers stay visible.",
+      "enabled": true
+    },
+    {
+      "name": "Card",
+      "regex": "(?:(?<![A-Za-z0-9\\-])(?:(?:4\\d{3}|5[1-5]\\d{2}|2[2-7]\\d{2}|6011|6[245]\\d{2}|35\\d{2})(?:[ \\-]?\\d{4}){2}[ \\-]?\\d{3,4}|3[47]\\d{2}[ \\-]?\\d{6}[ \\-]?\\d{5}|3(?:0[0-5]|[68]\\d)\\d[ \\-]?\\d{6}[ \\-]?\\d{4}|[3-6]\\d{3}[ \\-]?[\\dX*•]{2}[X*•]{2}[ \\-]?[X*•]{4}[ \\-]?\\d{4})(?![\\d\\-]|[.,]\\d)|(?<![A-Za-z0-9*•])(?:[X*•]{4}[ \\-]?){3}\\d{4}(?!\\d)|(?=(?:[0-9X*•.…][ \\-]?){4})(?<=[ \\t:#])(?<=\\bcard(?:[ \\t]?(?:number|no\\.?|num\\.?|nbr|\\#|ending(?:[ \\t]in)?|ends[ \\t]in))?[ \\t]{0,3}[:#]?[ \\t]{0,3})(?<!\\d)(?!(?:19|20)\\d{2}(?![\\d\\-/]))(?:(?:(?:[X*•]{2,14}|[X*•]{1,4}(?:[ \\-][X*•]{1,4}){1,3}[ \\-]?)\\d{2,6}|(?:\\.{2,6}[ ]?|…[ ]?)\\d{3,6})(?![\\d\\-/]|[.,]\\d|%)|\\d{4}(?:[ \\-]?\\d{4}){0,3}(?:[ \\-]?\\d{1,3})?(?![\\d\\-/]|[.,]\\d|%)))",
+      "description": "Credit and debit card numbers: full numbers in the Visa, Mastercard, Amex, Diners, JCB and UnionPay shapes (4564 1234 5678 9012, 3782 822463 10005), masked numbers (4564 XXXX XXXX 1234, XXXX XXXX XXXX 1234), and the digits after Card, Card number or Card ending in (Card xx1234, Card 1234).",
+      "enabled": true
+    },
+    {
+      "name": "Medicare",
+      "regex": "(?:(?<=[ \\r\\n:])(?=[2-6](?:[ \\-]?\\d){9})(?<=\\bmedicare(?:[ \\t]?card)?(?:[ \\t]?(?:\\#|no\\.?|nr\\.?|num\\.?|number))?(?:[ \\t]?(?:/|&|and)[ \\t]?(?:irn|ref(?:\\.|erence)?(?:[ \\t]?no\\.?)?))?\\)?(?:[ \\t]{0,3}(?:[:.#=\\-–—][ \\t]{0,3}){0,3}[ \\t]{0,19}[ ]|[ \\t]{0,3}[:#][ \\t]{0,10}(?:\\r\\n|\\r|\\n)(?:[ \\t]{0,29}[ ])?|[ \\t]{0,3}:))(?<![A-Za-z0-9])[2-6](?:[ \\-]?\\d){9}(?:[ ]?[/\\-][ ]?[1-9]|[ ]?\\([1-9]\\)|[ ]{1,3}\\(?(?:irn|ref(?:\\.|erence)?(?:[ ]?no\\.?)?)\\)?[ \\t]{0,3}[:.#]?[ \\t]{0,3}[1-9]|[ ][1-9](?![\\d/.\\-]))?(?!\\d)|(?<![A-Za-z0-9.,/\\-+])[2-6]\\d{3}[ ]\\d{5}[ ]\\d(?:[ ]?[/\\-][ ]?[1-9]|[ ]?\\([1-9]\\)|[ ]{1,3}\\(?(?:irn|ref(?:\\.|erence)?(?:[ ]?no\\.?)?)\\)?[ \\t]{0,3}[:.#]?[ \\t]{0,3}[1-9]|[ ][1-9](?![\\d/.\\-]))?(?![\\d.,]))",
+      "description": "Medicare card number: 10 digits printed 4-5-1 (2123 45670 1), with the IRN after it (2123 45670 1 / 2, 2123456701-2, IRN 2), on its own or after Medicare, Medicare No., Medicare Number or Medicare Card. The Medicare levy and its amounts stay visible.",
+      "enabled": true
+    },
+    {
+      "name": "Date of birth",
+      "regex": "(?<![A-Za-z0-9/.\\-])(?<!\\d[ \\t:.\\-–]{0,3})(?=\\d{1,4}[ ]?[/.\\-–]|\\d{1,2}(?:st|nd|rd|th)?[ \\-./]?[A-Za-z]{3}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec))(?<=(?:\\bdate[ \\t]of[ \\t]birth|\\bbirth[ \\t]?date|\\bD\\.?O\\.?B\\b\\.?|\\bborn)(?:[ \\t]?\\([^()\\n\\d]{1,20}\\))?[ \\t]{0,3}(?:[:.#=\\-–—][ \\t]{0,3}){0,2}[ \\t]{0,12}|(?:^|\\n|[ ]{2}|\\t)[ \\t]{0,20}(?:\\bdate[ \\t]of[ \\t]birth|\\bbirth[ \\t]?date|\\bD\\.?O\\.?B\\b\\.?|\\bborn)[^\\n\\d]{0,60}\\n[^\\n\\d]{0,40})(?:(?:0?[1-9]|[12]\\d|3[01])[ ]?[/.\\-–][ ]?(?:0?[1-9]|[12]\\d|3[01])[ ]?[/.\\-–][ ]?(?:(?:19|20)\\d{2}|\\d{2})(?!\\d|[/.\\-]\\d)|(?:0?[1-9]|[12]\\d|3[01])(?:st|nd|rd|th)?[ \\-./]?(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\.?,?[ \\-./]?(?:(?:19|20)\\d{2}|\\d{2})(?![A-Za-z0-9])|(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\.?[ ](?:0?[1-9]|[12]\\d|3[01])(?:st|nd|rd|th)?,?[ ](?:19|20)\\d{2}(?!\\d)|(?:19|20)\\d{2}[/.\\-](?:0?[1-9]|1[0-2])[/.\\-](?:0?[1-9]|[12]\\d|3[01])(?![\\d/.\\-]))",
+      "description": "Date of birth after Date of birth, DOB, D.O.B., Birth date or Born, also Spouse's date of birth (15/03/1985, 15-03-85, 15 March 1985, 15-Mar-1985, 1985-03-15), on the same line or on the line under a column header. Transaction dates, statement periods, issue, due and expiry dates stay visible.",
+      "enabled": true
+    },
+    {
+      "name": "Customer ID",
+      "regex": "(?<![A-Za-z0-9.,$/\\-])(?<!\\d[ \\t:.\\-–]{0,3})(?=[A-Za-z]{0,6}[\\-/]?\\d)(?!\\d{1,4}[/.\\-–]\\d{1,2}[/.\\-–]\\d{1,4}(?![A-Za-z0-9]))(?!(?:19|20)\\d{2}[\\-–/](?:\\d{2}|(?:19|20)\\d{2})(?![A-Za-z0-9]))(?!(?:19|20)\\d{2}(?![A-Za-z0-9\\-/]|[ ]{1,2}\\d{2}))(?<=(?:\\b(?:customer|client|member(?:ship)?|cust\\.?|owner|tenant|policy)[ \\t]?(?:reference[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#)?|ref\\.?(?:[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#))?|number|no\\.?|num\\.?|nr\\.?|\\#|id|identifier)|\\b(?:our|your|payment|centrelink)[ \\t]ref(?:erence|\\.)?(?:[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#))?|\\bC\\.?R\\.?N\\b\\.?|\\bP\\.?R\\.?N\\b\\.?|\\bEFT[ \\t]code|\\bref(?:erence|\\.)?(?:[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#|id))?|\\bfolio(?:[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#|id))?)(?:[ \\t]?\\([^()\\n\\d]{1,20}\\))?[ \\t]{0,3}(?:[:.#=\\-–—][ \\t]{0,3}){0,2}[ \\t]{0,12}|(?:^|\\n)[ \\t]{0,8}(?:\\b(?:customer|client|member(?:ship)?|cust\\.?|owner|tenant|policy)[ \\t]?(?:reference[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#)?|ref\\.?(?:[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#))?|number|no\\.?|num\\.?|nr\\.?|\\#|id|identifier)|\\b(?:our|your|payment|centrelink)[ \\t]ref(?:erence|\\.)?(?:[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#))?|\\bC\\.?R\\.?N\\b\\.?|\\bP\\.?R\\.?N\\b\\.?|\\bEFT[ \\t]code|\\bref(?:erence|\\.)?(?:[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#|id))?|\\bfolio(?:[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#|id))?)(?:[ \\t]?\\([^()\\n\\d]{1,20}\\))?[ \\t]{0,3}[:#\\-–—]?[ \\t]{0,6}\\n[ \\t]{0,12})[A-Za-z0-9](?:[A-Za-z0-9]|[\\-/](?=[A-Za-z0-9])|[ ]{1,2}(?=\\d{3}|\\d{2}(?![\\d/.,\\-–]|[ ]?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)))(?<=\\d[ ]{1,2})){2,29}(?![A-Za-z0-9]|[.,]\\d|%)",
+      "description": "Customer, client, member, owner, tenant and policy numbers, references and IDs after their label (Customer number, Customer No., Client ID, Member number, Membership no., Policy number, Customer reference number), the CRN (Centrelink or BPAY customer reference number), the ATO payment reference number (PRN) and EFT code, Our reference, Your reference, Reference number, Ref and Folio, on the same line or on the line under the label: 12345678, 1234 5678 9012, 123 456 789A, C-001234. Biller codes, invoice amounts, interest rates and dates stay visible.",
+      "enabled": true
+    },
+    {
+      "name": "Licence",
+      "regex": "(?<![A-Za-z0-9.,$/\\-])(?<!\\d[ \\t:.\\-–]{0,3})(?=[A-Za-z]{0,3}\\d)(?!\\d{1,4}[/.\\-–]\\d{1,2}[/.\\-–]\\d{1,4}(?![A-Za-z0-9]))(?<=(?:\\bdriver(?:['’]?s)?[ \\t]?licen[cs]e(?:[ \\t]?\\(?(?:NSW|VIC|QLD|SA|WA|TAS|NT|ACT)\\)?)?(?:[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#))?|\\bD\\.?L\\.?[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#)|\\blicen[cs]e[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#)|\\blic\\.?[ \\t]?no\\.?)(?:[ \\t]?\\(?(?:NSW|VIC|QLD|SA|WA|TAS|NT|ACT)\\)?)?(?:[ \\t]?\\([^()\\n\\d]{1,20}\\))?[ \\t]{0,3}(?:[:.#=\\-–—][ \\t]{0,3}){0,2}[ \\t]{0,12}|(?:^|\\n)[ \\t]{0,8}(?:\\bdriver(?:['’]?s)?[ \\t]?licen[cs]e(?:[ \\t]?\\(?(?:NSW|VIC|QLD|SA|WA|TAS|NT|ACT)\\)?)?(?:[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#))?|\\bD\\.?L\\.?[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#)|\\blicen[cs]e[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#)|\\blic\\.?[ \\t]?no\\.?)(?:[ \\t]?\\(?(?:NSW|VIC|QLD|SA|WA|TAS|NT|ACT)\\)?)?(?:[ \\t]?\\([^()\\n\\d]{1,20}\\))?[ \\t]{0,3}[:#\\-–—]?[ \\t]{0,6}\\n[ \\t]{0,12})(?<!(?:credit|services|AFS|financial)[ \\t]{1,3}licen[cs]e[^\\n\\d]{0,30})[A-Za-z0-9](?:[A-Za-z0-9]|[ \\-](?=\\d{2})(?<=\\d[ \\-])){3,13}(?![A-Za-z0-9]|[.,]\\d)",
+      "description": "Driver licence number after Driver licence, Driver's licence, Drivers license, Licence number, Licence No., Lic. No. or DL No., with or without the state (Driver licence (NSW): 12345678, Licence No. 0123456789, S12345). The bank's Australian credit licence and AFS licence numbers stay visible.",
+      "enabled": true
+    },
+    {
+      "name": "Passport",
+      "regex": "(?:(?<![A-Za-z0-9])(?<!\\d[ \\t:.\\-–]{0,3})(?=[A-Z]{1,2}[ ]?\\d{7}(?![A-Za-z0-9]))(?<=\\bpassport(?:[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#))?(?:[ \\t]?\\([^()\\n\\d]{1,20}\\))?[ \\t]{0,3}(?:[:.#=\\-–—][ \\t]{0,3}){0,2}[ \\t]{0,12}|(?:^|\\n)[ \\t]{0,8}\\bpassport(?:[ \\t]?(?:number|no\\.?|num\\.?|nr\\.?|\\#))?(?:[ \\t]?\\([^()\\n\\d]{1,20}\\))?[ \\t]{0,3}[:#\\-–—]?[ \\t]{0,6}\\n[ \\t]{0,12})[A-Z]{1,2}[ ]?\\d{7}|(?-i:(?<![A-Za-z0-9\\-/])P[A-HJ-NP-Z]\\d{7}(?![A-Za-z0-9\\-/])|(?<![A-Z0-9<])[A-Z]{1,2}\\d{7}(?=<?\\dAUS\\d{6})))",
+      "description": "Australian passport number, a letter or two and 7 digits, after Passport, Passport number or Passport No. (N1234567, PA1234567), the current PA-PZ series on its own (PB1234567), and the number in the machine-readable line of an Australian passport.",
+      "enabled": true
+    }
+  ],
+  "builtin": {
+    "email": true,
+    "name": true,
+    "address": true,
+    "ip": null,
+    "url": null,
+    "amount": false,
+    "accountNumber": true,
+    "licensePlate": false,
+    "barcode": true
+  }
+}
