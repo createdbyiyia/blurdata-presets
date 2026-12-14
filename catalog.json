@@ -1,6 +1,6 @@
 {
-  "version": 57,
-  "updated": "2026-12-13T14:00",
+  "version": 58,
+  "updated": "2026-12-14T16:57",
   "schema": "https://github.com/createdbyiyia/blurdata-presets/blob/main/CONTRIBUTING.md",
   "appWindows": {
     "minimumVersion": "1.7.2"
@@ -201,7 +201,7 @@
     },
     {
       "id": "it.atti-giudiziari",
-      "presetVersion": 2,
+      "presetVersion": 3,
       "name": "Italian Sentenze / Atti Giudiziari",
       "emoji": "⚖️",
       "language": "it",
