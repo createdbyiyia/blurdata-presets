@@ -1,6 +1,6 @@
 {
-  "version": 58,
-  "updated": "2026-12-14T16:57",
+  "version": 59,
+  "updated": "2026-12-16T00:30",
   "schema": "https://github.com/createdbyiyia/blurdata-presets/blob/main/CONTRIBUTING.md",
   "appWindows": {
     "minimumVersion": "1.7.2"
@@ -864,6 +864,35 @@
       ],
       "path": "presets/au/tax-finance.json",
       "url": "https://raw.githubusercontent.com/createdbyiyia/blurdata-presets/main/presets/au/tax-finance.json"
+    },
+    {
+      "id": "de.akademische-arbeit",
+      "presetVersion": 1,
+      "name": "German Academic Thesis (Akademische Arbeit)",
+      "emoji": "🎓",
+      "language": "de",
+      "country": "DE",
+      "description": "German and English academic papers and theses (Hausarbeit, Seminararbeit, Bachelorarbeit, Masterarbeit, Dissertation): the cover page, the declaration (Eidesstattliche Erklärung) and the CV in the appendix. Hides the university or college (Universität Bremen, Technische Universität München, Hochschule für ..., TU Dresden, University of Hamburg), Fachbereich / Fakultät / Department, Institut / Lehrstuhl, VAK-Nr. and other course numbers, Studiengang and Fachsemester, Matrikelnummer, date and place of birth (Geboren am, geb., Date of birth), submission date (Abgabedatum, Eingereicht am, Bremen, den 15.03.2026), office and room (Büro, Raum), the student's name after Name, Verfasser(in), vorgelegt von, Author and in the declaration, supervisors and examiners after Betreuer(in), Gutachter(in), Prüfer(in), Dozent(in), Supervisor, the address and nationality in a CV, plus e-mail, phone numbers, addresses and handwritten signatures. Keeps the text readable: this preset switches off the Names detector, so authors cited in the text and in the references (Bourdieu 1984, Smith & Jones, 2020) stay visible, as do page and chapter numbers, years, statistics, DOIs, ISBNs and other dates. To hide one name everywhere (your own, or an author's), double-click it and choose Hide everywhere, or add it under Custom patterns. Limits: the course title is off by default (Veranstaltung), though the Addresses detector may cover a short title line that names a place; on a scan whose cover page is a table, OCR reads each value apart from its label: a Matrikelnummer, a full date or a name with Prof./Dr. alone on its line is still covered, a plain name is not (use Hide everywhere); a value on the line under its label needs a PDF with a text layer; a university named in a reference (Dissertation, Universität Hamburg) is covered too; an ISSN may be taken for a phone number.",
+      "tags": [
+        "academic",
+        "thesis",
+        "akademische arbeit",
+        "hausarbeit",
+        "seminararbeit",
+        "bachelorarbeit",
+        "masterarbeit",
+        "dissertation",
+        "deckblatt",
+        "cover page",
+        "matrikelnummer",
+        "universität",
+        "university",
+        "student",
+        "anonymization",
+        "dsgvo"
+      ],
+      "path": "presets/de/akademische-arbeit.json",
+      "url": "https://raw.githubusercontent.com/createdbyiyia/blurdata-presets/main/presets/de/akademische-arbeit.json"
     }
   ],
   "recognition": {
