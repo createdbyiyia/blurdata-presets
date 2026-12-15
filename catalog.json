@@ -1,6 +1,6 @@
 {
-  "version": 59,
-  "updated": "2026-12-16T00:30",
+  "version": 60,
+  "updated": "2026-12-16T11:59",
   "schema": "https://github.com/createdbyiyia/blurdata-presets/blob/main/CONTRIBUTING.md",
   "appWindows": {
     "minimumVersion": "1.7.2"
@@ -103,6 +103,31 @@
       ],
       "path": "presets/uk/medical-records.json",
       "url": "https://raw.githubusercontent.com/createdbyiyia/blurdata-presets/main/presets/uk/medical-records.json"
+    },
+    {
+      "id": "uk.medico-legal",
+      "presetVersion": 1,
+      "name": "UK Medico-Legal Records (clinical dates kept)",
+      "emoji": "🇬🇧",
+      "language": "en",
+      "country": "GB",
+      "description": "For medico-legal experts: NHS and private record bundles, GP records, discharge summaries, operation notes, radiology and pathology reports, solicitor letters, as text PDFs or scans. Hides the patient's name (also previous names and aliases), the date of birth only, NHS, CHI, hospital, MRN, PAS and other patient numbers, NI number, address, postcode, phones and e-mails, next of kin, relatives and carers, doctors, nurses and other clinicians (the title and role stay: Dr, Consultant, Staff Nurse), hospitals, NHS Trusts and GP practices, GMC, NMC and HCPC numbers, specimen and accession numbers, solicitors, law firms, claimant and defendant, claim numbers and references, barcodes, QR codes and signatures. Keeps the clinical chronology: every other date and time (admission, discharge, operation, investigation), age, findings, diagnoses, lab results with units and ranges, medication and doses, ICD-10, OPCS-4 and SNOMED codes, page numbers and literature references. With Labels for AI each value becomes a label such as [PATIENT_1], [CLINICIAN_2], [HOSPITAL_1]. Limits: handwriting is covered only where the scan text reads it; stamps and photographs need a manual box; the Names detector may also take an eponym such as Hodgkin lymphoma (click X to keep it); check the first pages of each bundle.",
+      "tags": [
+        "medico-legal",
+        "expert witness",
+        "clinical negligence",
+        "medical records",
+        "nhs",
+        "gp records",
+        "discharge summary",
+        "pseudonymisation",
+        "solicitor",
+        "uk",
+        "gdpr"
+      ],
+      "path": "presets/uk/medico-legal.json",
+      "url": "https://raw.githubusercontent.com/createdbyiyia/blurdata-presets/main/presets/uk/medico-legal.json",
+      "minAppVersion": "1.6.5"
     },
     {
       "id": "generic.invoice",
