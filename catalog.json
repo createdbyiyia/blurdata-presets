@@ -1,9 +1,9 @@
 {
-  "version": 60,
-  "updated": "2026-12-16T11:59",
+  "version": 61,
+  "updated": "2026-12-18T15:00",
   "schema": "https://github.com/createdbyiyia/blurdata-presets/blob/main/CONTRIBUTING.md",
   "appWindows": {
-    "minimumVersion": "1.7.2"
+    "minimumVersion": "1.7.3"
   },
   "presets": [
     {
