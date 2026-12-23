@@ -1,5 +1,5 @@
 {
-  "version": 62,
+  "version": 63,
   "updated": "2026-12-23T12:30",
   "schema": "https://github.com/createdbyiyia/blurdata-presets/blob/main/CONTRIBUTING.md",
   "appWindows": {
@@ -81,6 +81,35 @@
       ],
       "path": "presets/us/medical-records.json",
       "url": "https://raw.githubusercontent.com/createdbyiyia/blurdata-presets/main/presets/us/medical-records.json"
+    },
+    {
+      "id": "us.workers-comp-medical",
+      "presetVersion": 1,
+      "name": "US Workers' Comp Medical Records (HIPAA Safe Harbor)",
+      "emoji": "🩺",
+      "language": "en",
+      "country": "US",
+      "description": "For physicians and experts who review workers' compensation, IME and medico-legal records before sending them to an AI: Epic and athenaOne notes, clinic and operative notes, radiology, PT and FCE reports, attorney questionnaires, Industrial Commission forms, as text PDFs or scans. Hides the patient (also initials, aliases, previous names), relatives and emergency contacts, physicians, therapists and nurses (credentials stay), hospitals and clinics, the employer, attorneys and law firms, adjusters and case managers, supervisors, coworkers and witnesses, MRN, CSN, encounter, account, SSN, claim, IC file, insurance, member, policy, group, authorization, accession, employee, device, license, NPI, tax and vehicle numbers, the date of birth, the month and day of every other date (the year stays: 03/14/2025 shows 2025), ages over 89, street addresses, cities, counties, ZIP codes, phones, faxes, e-mails, web addresses, IP addresses, barcodes, QR codes and signatures. Keeps ICD-10 and CPT codes, findings, ROM, strength, pain scores, impairment ratings, restrictions, medications, labs, vitals and statute references. With Labels for AI each value becomes a label such as [PATIENT_1], [PROVIDER_2], [EMPLOYER_1], [ATTORNEY_1]. On text PDFs a value on the line under its label (boxed forms) is found too. Switch the Date row off to keep whole dates (not Safe Harbor). Limits: on scans and faxes a date written with digits or in one piece (14-Mar-2025) is covered whole, year included (March 14, 2025 keeps its year); on scans a value under its label is found only when it has its own shape (a number, phone, date, street, city with ZIP) or reads as a name; the Addresses detector may cover a line that cites the AMA Guides (click X to keep it); photographs, faces and handwriting the scan text cannot read need a manual box; check the first pages of each bundle.",
+      "tags": [
+        "workers compensation",
+        "workers comp",
+        "hipaa",
+        "safe harbor",
+        "de-identification",
+        "medical records",
+        "ime",
+        "medico-legal",
+        "orthopedics",
+        "epic",
+        "athenaone",
+        "industrial commission",
+        "attorney",
+        "pseudonymization",
+        "usa"
+      ],
+      "path": "presets/us/workers-comp-medical.json",
+      "url": "https://raw.githubusercontent.com/createdbyiyia/blurdata-presets/main/presets/us/workers-comp-medical.json",
+      "minAppVersion": "1.6.5"
     },
     {
       "id": "uk.medical-records",
