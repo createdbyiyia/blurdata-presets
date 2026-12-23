@@ -1,6 +1,6 @@
 {
-  "version": 61,
-  "updated": "2026-12-18T15:00",
+  "version": 62,
+  "updated": "2026-12-23T12:30",
   "schema": "https://github.com/createdbyiyia/blurdata-presets/blob/main/CONTRIBUTING.md",
   "appWindows": {
     "minimumVersion": "1.7.3"
@@ -127,6 +127,32 @@
       ],
       "path": "presets/uk/medico-legal.json",
       "url": "https://raw.githubusercontent.com/createdbyiyia/blurdata-presets/main/presets/uk/medico-legal.json",
+      "minAppVersion": "1.6.5"
+    },
+    {
+      "id": "uk.aml-kyc",
+      "presetVersion": 1,
+      "name": "UK AML / KYC Documents",
+      "emoji": "🇬🇧",
+      "language": "en",
+      "country": "GB",
+      "description": "For anti-money-laundering and client due diligence files: UK bank and building society statements, passports and identity cards (UK and foreign), UK driving licences, utility and council tax bills, payslips, completion statements and source-of-funds or gifted deposit letters, as text PDFs or scans. Hides who the client is: names (also people paid or paying on statement lines, signatories and witnesses), addresses and postcodes, date and place of birth, passport and ID numbers, the passport machine-readable lines, driving licence and NI numbers, sort codes, account, roll, card and IBAN numbers, customer and reference numbers, MPAN, MPRN and meter serials, Land Registry title numbers, company numbers, employee numbers, the employer and the other side's conveyancer, personal phone numbers and e-mails, barcodes and signatures. Keeps what a reviewer checks: amounts and balances, transaction dates and descriptions, banks, lenders, suppliers and merchants, nationality, document type, issue and expiry dates. With Labels for AI each value becomes a label such as [PERSON_1], [ACCOUNT_2], [PASSPORT_1]. Limits: on a scan, a name or town written in normal case alone on its line is left to the Names and Addresses detectors; the Addresses detector may also cover a passport line that names a country or city (click X to keep it); handwriting is covered only where the scan text reads it; photographs and stamps need a manual box; check the first pages of each file.",
+      "tags": [
+        "aml",
+        "kyc",
+        "cdd",
+        "source of funds",
+        "bank statement",
+        "passport",
+        "driving licence",
+        "utility bill",
+        "solicitor",
+        "conveyancing",
+        "compliance",
+        "uk"
+      ],
+      "path": "presets/uk/aml-kyc.json",
+      "url": "https://raw.githubusercontent.com/createdbyiyia/blurdata-presets/main/presets/uk/aml-kyc.json",
       "minAppVersion": "1.6.5"
     },
     {
