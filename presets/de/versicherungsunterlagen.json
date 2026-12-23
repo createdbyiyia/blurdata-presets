@@ -1,6 +1,6 @@
 {
   "id": "de.versicherungsunterlagen",
-  "version": 1,
+  "version": 2,
   "name": "German Insurance Documents (Versicherungsunterlagen)",
   "emoji": "🛡️",
   "description": "For insurance brokers, advisers and policyholders: Versicherungsschein, Antrag, Angebot, Nachtrag, Beitragsrechnung, Leistungsabrechnung, Schadenmeldung and claim letters, as text PDFs or scans. Hides the people after Versicherungsnehmer, versicherte Person, Mitversicherte, Bezugsberechtigte(r), Beitragszahler, Kontoinhaber, Geschädigte(r), Anspruchsteller, Fahrer, Halter and Unfallgegner, after Herr, Frau and Sehr geehrte(r), the Versicherungsschein-, Policen-, Vertrags-, Antrags- and Angebotsnummer, Schadennummer, Kunden- and Mitgliedsnummer, Unser/Ihr Zeichen, a number right after Vertrag, Versicherung, Police, Schaden or Kunde (Vertrag PK 381762-02), Krankenversichertennummer, Rentenversicherungsnummer, Steuer-ID, IBAN, licence plates, the vehicle identification number (FIN), the date of birth, phone numbers, street and house number, postcode and town, e-mails, barcodes, QR codes and signatures. Keeps what you compare: premiums and amounts (Beitrag, Versicherungssumme, Selbstbeteiligung, Erstattung), tariff and product names (ECZ500, KomfortPlus), insurer names, start, end and due dates, date of loss, SF class, Typklasse, entry age, terms and percentages. With Labels for AI each value becomes a label such as [PERSON_1], [VERTRAG_1], [SCHADEN_1]. Limits: a name in running text without a label (Ihr Sohn Lukas) is left to the Names detector; the insurer's own address in the letterhead is covered like the customer's (click X to keep it), on its footer line with the company register (HRB) it stays visible; in a table whose labels are column headers (Versicherte Person | Tarif | Beitrag) the names below are left to the Names detector; on a scan, a name on the line under its label needs a manual box; the Names detector may also take a two-word insurer or product name (click X).",
@@ -116,7 +116,7 @@
   "builtin": {
     "email": true,
     "name": true,
-    "address": true,
+    "address": false,
     "ip": false,
     "url": false,
     "amount": false,

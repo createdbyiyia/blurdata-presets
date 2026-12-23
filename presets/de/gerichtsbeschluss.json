@@ -1,6 +1,6 @@
 {
   "id": "de.gerichtsbeschluss",
-  "version": 3,
+  "version": 4,
   "name": "German & Austrian Court Documents (Gerichtsbeschluss, Gutachten)",
   "emoji": "⚖️",
   "description": "German and Austrian court orders, judgments, court letters and files (Beschluss, Urteil, Verfügung, Ladung, Protokoll) and medical or other expert reports for the court (Gutachten), as text PDFs or scans. Hides file numbers: Austrian Geschäftszahlen with the check letter (3 Cg 123/24k, 12 Os 45/25t, 1 R 45/25t, 4 Pg 12/25), BVwG, VwGH, VfGH and LVwG numbers, German Aktenzeichen (3 XVII H 1234, 12 C 345/22, 2 BvR 1/20, after Az./Geschäftszeichen); parties and the person examined after Kläger(in), klagende / beklagte Partei, Antragsteller, Betroffene(r), Beschuldigte(r), Zeuge, Untersuchte(r), Proband, Explorand, Patient, Herr / Frau; lawyers, adult representatives (Erwachsenenvertreter, Betreuer) and court experts after their label or before \", Rechtsanwalt\"; the date of birth (geb., Geburtsdatum, *); the Austrian social insurance number (SVNR 1234 010180); the lawyer's ERV code; IBAN; German and Austrian phone numbers; street and house number with stair and door (Annenstraße 12/4/7); postcode and town, German and Austrian (10115 Berlin, A-1010 Wien, Annagasse 5, 4020 Linz); plus names and e-mails from the built-in detectors. Court names, statutes and paragraph citations (§ 1325 ABGB), ON numbers, decision, hearing, accident and examination dates, diagnoses, ICD-10 codes, findings, MdE percentages and amounts (Streitwert, Schmerzengeld, Kosten) stay readable. With Labels for AI each value becomes a label such as [PARTEI_1], [VERTRETER_1], [AKTENZEICHEN_1]. Limits: in running text a name is found after its label only with first name and surname (die Klägerin Maria Huber), a surname alone (dem Kläger Huber) is left to the Names detector; the court's own address and phone number are covered too (untick Adresse / PLZ Ort / Telefon to keep them); a case number cited from another decision (OGH 2 Ob 123/09k) is covered like the own file number; in a table whose labels are column headers (Klagende Partei | Beklagte Partei) the names below are left to the Names detector; judges' names are not a target (the Names detector may take them).",
@@ -80,7 +80,7 @@
   "builtin": {
     "email": true,
     "name": true,
-    "address": true,
+    "address": false,
     "ip": false,
     "url": false,
     "amount": false,
